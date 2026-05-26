@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Abdel Jawad — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1F4E79;
+    --blue: #2E75B6;
+    --blue-light: #D6E8F7;
+    --blue-mid: #5B9BD5;
+    --text: #1a1a2e;
+    --muted: #5a6a7a;
+    --border: #e2eaf2;
+    --bg: #f7fafd;
+    --white: #ffffff;
+    --tag-bg: #EBF4FC;
+    --tag-text: #185FA5;
+    --accent-coral: #D85A30;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,250,253,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+  .nav-links a { font-size: 0.875rem; color: var(--muted); text-decoration: none; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--navy); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #2a5f8f 60%, #1a4a72 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    color: #a8cff0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .35rem .9rem;
+    border-radius: 2rem;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    color: #fff;
+    margin-bottom: .75rem;
+    line-height: 1.15;
+  }
+  .hero-subtitle {
+    color: #a8cff0;
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+  }
+  .hero-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .6rem 1.4rem;
+    border-radius: 2rem;
+    font-size: .875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: #fff; color: var(--navy); }
+  .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.35); }
+  .btn-outline:hover { background: rgba(255,255,255,0.08); }
+
+  /* ── SECTIONS ── */
+  main { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  section { padding: 3.5rem 0 0; }
+
+  .section-label {
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: .6rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.75rem;
+    color: var(--navy);
+    margin-bottom: 2rem;
+  }
+
+  /* ── WORK ENTRIES ── */
+  .work-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .work-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.75rem;
+    position: relative;
+    transition: box-shadow .2s;
+  }
+  .work-card:hover { box-shadow: 0 4px 24px rgba(31,78,121,.08); }
+  .work-card-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--blue);
+    border-radius: 14px 0 0 14px;
+  }
+  .work-card-accent.coral { background: var(--accent-coral); }
+
+  .work-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: .75rem;
+  }
+  .work-title { font-size: 1.05rem; font-weight: 600; color: var(--navy); }
+  .work-company { font-size: .875rem; color: var(--blue); font-weight: 500; }
+  .work-date { font-size: .8rem; color: var(--muted); white-space: nowrap; margin-top: .2rem; }
+
+  .work-body { font-size: .9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+  .work-body strong { color: var(--text); font-weight: 500; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: .75rem;
+    font-weight: 500;
+    padding: .25rem .7rem;
+    border-radius: 2rem;
+    white-space: nowrap;
+  }
+  .tag.coral { background: #FAECE7; color: #993C1D; }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    transition: box-shadow .2s, transform .15s;
+  }
+  .project-card:hover { box-shadow: 0 4px 20px rgba(31,78,121,.08); transform: translateY(-2px); }
+
+  .project-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .project-name { font-size: 1rem; font-weight: 600; color: var(--navy); }
+  .project-desc { font-size: .875rem; color: var(--muted); line-height: 1.6; flex: 1; }
+  .project-links { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .project-link {
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--blue);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    border: 1px solid var(--blue-light);
+    padding: .25rem .7rem;
+    border-radius: 2rem;
+    transition: background .15s;
+  }
+  .project-link:hover { background: var(--blue-light); }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+  }
+  .skill-group {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.4rem;
+  }
+  .skill-group-title {
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: .75rem;
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .skill-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: .8rem;
+    padding: .25rem .65rem;
+    border-radius: 2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    color: var(--muted);
+    font-size: .875rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .nav-links { gap: 1rem; }
+    .work-header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Mohammed Abdel Jawad</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="mailto:mabdeljawad5@gmail.com">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">Software Engineer</span>
+  <h1>Mohammed Abdel Jawad</h1>
+  <p class="hero-subtitle">Full-stack engineer specialising in Java & Spring Boot, building enterprise AML and compliance systems at Eastnets.</p>
+  <div class="hero-links">
+    <a href="mailto:mabdeljawad5@gmail.com" class="btn btn-primary">Get in touch</a>
+    <a href="https://www.linkedin.com/in/mohammed-abdel-jawad" target="_blank" class="btn btn-outline">LinkedIn</a>
+    <a href="https://github.com/mo-JU" target="_blank" class="btn btn-outline">GitHub</a>
+  </div>
+</div>
+
+<main>
+
+  <!-- ── EXPERIENCE ── -->
+  <section id="experience">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="work-card-accent"></div>
+        <div class="work-header">
+          <div>
+            <div class="work-title">Software Engineer — UCM Team</div>
+            <div class="work-company">Eastnets</div>
+          </div>
+          <div class="work-date">Jan 2025 – Present</div>
+        </div>
+        <p class="work-body">
+          Joined the <strong>Unified Case Manager (UCM)</strong> team, an enterprise AML compliance platform for financial institutions.
+          Took <strong>full ownership of the Case Manager module</strong> — designed and built it from scratch, delivering the complete case lifecycle:
+          creation, assignment, investigation, escalation, and resolution. Sole developer responsible for all feature decisions, architecture, and delivery on this module.
+        </p>
+        <div class="tags">
+          <span class="tag">Java</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Angular</span>
+          <span class="tag">Liquibase</span>
+          <span class="tag">Oracle</span>
+          <span class="tag">SQL Server</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-accent"></div>
+        <div class="work-header">
+          <div>
+            <div class="work-title">Software Engineer — AML Team</div>
+            <div class="work-company">Eastnets</div>
+          </div>
+          <div class="work-date">Jan 2025 – Present</div>
+        </div>
+        <p class="work-body">
+          Contributed to the core <strong>Anti-Money Laundering platform</strong> serving major banking and financial institutions.
+          Developed and maintained features across AML screening and transaction monitoring workflows using a mature enterprise Java stack.
+        </p>
+        <div class="tags">
+          <span class="tag">Java</span>
+          <span class="tag">Apache Ant</span>
+          <span class="tag">JSF</span>
+          <span class="tag">PrimeFaces</span>
+          <span class="tag">Apache Cayenne</span>
+          <span class="tag">Oracle</span>
+          <span class="tag">SQL Server</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-accent coral"></div>
+        <div class="work-header">
+          <div>
+            <div class="work-title">Software Engineering Intern</div>
+            <div class="work-company">Eastnets</div>
+          </div>
+          <div class="work-date">Sep 2024 – Jan 2025</div>
+        </div>
+        <p class="work-body">
+          Completed a structured training program building a <strong>Call Center Management System</strong>,
+          progressing from Spring to Spring Boot on the backend and JSF/PrimeFaces on the frontend.
+          Built two fully independent versions of the system — <strong>monolithic</strong> and <strong>microservices</strong> — demonstrating architectural depth.
+          Converted to full-time based on performance.
+        </p>
+        <div class="tags">
+          <span class="tag coral">Spring Boot</span>
+          <span class="tag coral">Spring</span>
+          <span class="tag coral">JSF</span>
+          <span class="tag coral">PrimeFaces</span>
+          <span class="tag coral">Microservices</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-accent" style="background:#888;"></div>
+        <div class="work-header">
+          <div>
+            <div class="work-title">Full Stack Development Trainee</div>
+            <div class="work-company">Pioneers Academy</div>
+          </div>
+          <div class="work-date">Feb 2024 – Jun 2024</div>
+        </div>
+        <p class="work-body">
+          Intensive full-stack training program covering RESTful API development, dynamic UI construction with Angular,
+          database design with SQL Server, and collaborative Agile/Git workflows.
+        </p>
+        <div class="tags">
+          <span class="tag" style="background:#f0f0ee;color:#444;">ASP.NET Core</span>
+          <span class="tag" style="background:#f0f0ee;color:#444;">Angular</span>
+          <span class="tag" style="background:#f0f0ee;color:#444;">TypeScript</span>
+          <span class="tag" style="background:#f0f0ee;color:#444;">SQL Server</span>
+          <span class="tag" style="background:#f0f0ee;color:#444;">Git</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── PROJECTS ── -->
+  <section id="projects">
+    <p class="section-label">Work</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon">📞</div>
+        <div class="project-name">Call Center System — Monolith</div>
+        <p class="project-desc">A full Call Center Management System built during the Eastnets internship using Spring Boot and JSF/PrimeFaces. Classic monolithic architecture.</p>
+        <div class="project-links">
+          <a href="https://github.com/mo-JU/call-center" target="_blank" class="project-link">&#x1F517; GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🔀</div>
+        <div class="project-name">Call Center System — Microservices</div>
+        <p class="project-desc">Same Call Center system rebuilt as a microservices architecture — independent services, separate deployments, demonstrating architectural versatility.</p>
+        <div class="project-links">
+          <a href="https://github.com/mo-JU/call-center-microservices" target="_blank" class="project-link">&#x1F517; GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🎓</div>
+        <div class="project-name">Academy Educational System</div>
+        <p class="project-desc">Full educational management platform built with ASP.NET Web API. Covers student management, courses, and grading workflows.</p>
+        <div class="project-links">
+          <a href="https://github.com/mo-JU/MO_EDU" target="_blank" class="project-link">&#x1F517; GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🏟️</div>
+        <div class="project-name">Arabic Arena</div>
+        <p class="project-desc">Backend for an Arabic-language trivia and gaming platform using ASP.NET Core MVC. Live deployed frontend.</p>
+        <div class="project-links">
+          <a href="https://github.com/mo-JU/Arabic-Arena-Backend" target="_blank" class="project-link">&#x1F517; GitHub</a>
+          <a href="https://arabicarena.netlify.app/" target="_blank" class="project-link">🌐 Live</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">✅</div>
+        <div class="project-name">Team Task Distribution Platform</div>
+        <p class="project-desc">An online task management and distribution tool for teams, built with Angular TypeScript.</p>
+        <div class="project-links">
+          <a href="https://github.com/mo-JU/Mo_angular" target="_blank" class="project-link">&#x1F517; GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── SKILLS ── -->
+  <section id="skills">
+    <p class="section-label">Toolkit</p>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-list">
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">C#</span>
+          <span class="skill-pill">TypeScript</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">HTML/CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Backend</div>
+        <div class="skill-list">
+          <span class="skill-pill">Spring Boot</span>
+          <span class="skill-pill">Spring</span>
+          <span class="skill-pill">ASP.NET Core</span>
+          <span class="skill-pill">Apache Ant</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-list">
+          <span class="skill-pill">Angular</span>
+          <span class="skill-pill">JSF</span>
+          <span class="skill-pill">PrimeFaces</span>
+          <span class="skill-pill">RxJS</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Data & ORM</div>
+        <div class="skill-list">
+          <span class="skill-pill">SQL Server</span>
+          <span class="skill-pill">Oracle</span>
+          <span class="skill-pill">Cayenne ORM</span>
+          <span class="skill-pill">Liquibase</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Practices</div>
+        <div class="skill-list">
+          <span class="skill-pill">Git</span>
+          <span class="skill-pill">REST APIs</span>
+          <span class="skill-pill">Agile/Scrum</span>
+          <span class="skill-pill">Microservices</span>
+          <span class="skill-pill">OOP</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Mohammed Abdel Jawad &nbsp;·&nbsp; <a href="mailto:mabdeljawad5@gmail.com">mabdeljawad5@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/mohammed-abdel-jawad" target="_blank">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/mo-JU" target="_blank">GitHub</a></p>
+</footer>
+
+</body>
+</html>
